@@ -1,0 +1,98 @@
+{
+  "name": "ADL",
+  "scopeName": "source.adl",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#functions" },
+    { "include": "#particles" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.number-sign.adl",
+      "match": "#.*$"
+    },
+    "strings": {
+      "name": "string.quoted.double.adl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.adl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.adl",
+          "match": "\\b\\d+\\.\\d*([eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.adl",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.block.adl",
+          "match": "\\b(define|object|region|composite|histolist|table|info)\\b"
+        },
+        {
+          "name": "keyword.control.command.adl",
+          "match": "\\b(select|reject|take|histo|weight|bin|bins)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.adl",
+          "match": "\\b(and|or|not|AND|OR|NOT)\\b"
+        },
+        {
+          "name": "keyword.operator.comparison.adl",
+          "match": "\\b(within|outside|WITHIN|OUTSIDE)\\b"
+        },
+        {
+          "name": "keyword.other.combinator.adl",
+          "match": "\\b(comb|disjoint|direct|union|sort|COMB|DISJOINT|DIRECT|UNION|SORT)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.physics.adl",
+          "match": "\\b(pt|eta|phi|mass|charge|dR|dPhi|dEta|numOf|Pt|Eta|Phi|Mass|Charge|DR|DPhi|DEta|NumOf|PT|ETA|PHI|MASS|CHARGE|DPHI|DETA|NUMOF)\\b"
+        },
+        {
+          "name": "support.function.math.adl",
+          "match": "\\b(abs|sqrt|sin|cos|tan|sinh|cosh|tanh|exp|log|Abs|Sqrt|Sin|Cos|Tan|Sinh|Cosh|Tanh|Exp|Log|ABS|SQRT|SIN|COS|TAN|SINH|COSH|TANH|EXP|LOG)\\b"
+        }
+      ]
+    },
+    "particles": {
+      "name": "entity.name.type.particle.adl",
+      "match": "\\b(ELE|MUO|TAU|PHO|JET|BJET|QGJET|NUMET|MET|GEN|TRUTH|TRACK|VERTEX)\\b"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.adl",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.adl",
+          "match": "(\\+|-|\\*|/|\\^)"
+        },
+        {
+          "name": "punctuation.separator.adl",
+          "match": "[:,]"
+        }
+      ]
+    }
+  }
+}

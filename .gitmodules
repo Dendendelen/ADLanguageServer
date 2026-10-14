@@ -1,0 +1,3 @@
+[submodule "dependencies/ADLParser"]
+	path = dependencies/ADLParser
+	url = git@github.com:Dendendelen/ADLParser.git

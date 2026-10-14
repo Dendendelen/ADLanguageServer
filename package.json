@@ -1,0 +1,86 @@
+{
+  "name": "adl-language-support",
+  "displayName": "ADL Language Support",
+  "description": "Language support for Analysis Description Language (ADL)",
+  "version": "0.1.0",
+  "publisher": "Dennis Plotnikov",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dendendelen/ADLanguageServer"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "ADL",
+    "Analysis Description Language",
+    "HEP",
+    "particle physics"
+  ],
+  "activationEvents": [],
+  "main": "./client/out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "adl",
+        "aliases": [
+          "ADL",
+          "Analysis Description Language"
+        ],
+        "extensions": [
+          ".adl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "adl",
+        "scopeName": "source.adl",
+        "path": "./syntaxes/adl.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "ADL",
+      "properties": {
+        "adl.maxDiagnostics": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum number of diagnostics to report per file"
+        },
+        "adl.enableSemanticAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable semantic analysis (requires ALIL converter)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "setup": "git submodule update --init --recursive && npm install && npm run build:native && npm run generate-types",
+    "build:native": "node-gyp build",
+    "rebuild:native": "node-gyp rebuild && npm run generate-types",
+    "generate-types": "node scripts/generate-types.js",
+    "compile": "tsc -b",
+    "watch": "tsc -b -w",
+    "lint": "eslint ./client/src ./server/src --ext .ts,.tsx",
+    "postinstall": "cd client && npm install --ignore-scripts && cd ../server && npm install --ignore-scripts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "node-addon-api": "^8.0.0",
+    "node-gyp": "^12.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@types/vscode": "^1.140.0",
+    "vscode-languageclient": "^10.1.2",
+    "vscode-languageserver": "^10.1.2",
+    "vscode-languageserver-textdocument": "^1.0.15"
+  }
+}
